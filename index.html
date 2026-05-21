@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ChatZ AI (UZ-RU) - Mega Pro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #f1f3f7;
+            color: #2c3e50;
+            padding-bottom: 40px;
+        }
+
+        header {
+            background-color: #ffffff;
+            padding: 12px 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: #d32f2f;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: #333;
+            font-size: 14px;
+            font-weight: 500;
+            margin-left: 3px;
+        }
+
+        .nav-tabs button {
+            background: none;
+            border: none;
+            padding: 10px 16px;
+            margin-left: 5px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #666;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-tabs button:hover {
+            color: #d32f2f;
+            background-color: #fbebeb;
+        }
+
+        .nav-tabs button.active {
+            color: #ffffff;
+            background-color: #d32f2f;
+            box-shadow: 0 3px 8px rgba(211, 47, 47, 0.3);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .translator-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            border: 1px solid #eef2f5;
+        }
+
+        .card-title {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 6px;
+        }
+
+        .card-subtitle {
+            text-align: center;
+            font-size: 14px;
+            color: #888888;
+            margin-bottom: 25px;
+        }
+
+        .workspace {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .lang-wrapper {
+            flex: 1;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .lang-wrapper:focus-within {
+            border-color: #d32f2f;
+            box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.15);
+            background-color: #ffffff;
+        }
+
+        .lang-header-text {
+            font-size: 14px;
+            font-weight: 700;
+            color: #4a5568;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .audio-btn {
+            background: #e2e8f0;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            color: #4a5568;
+            transition: all 0.2s;
+            padding: 4px 10px;
+            border-radius: 8px;
+        }
+
+        .audio-btn:hover {
+            color: #ffffff;
+            background-color: #d32f2f;
+        }
+
+        textarea {
+            width: 100%;
+            height: 160px;
+            border: none;
+            background: transparent;
+            font-size: 17px;
+            color: #2d3748;
+            resize: none;
+            outline: none;
+            line-height: 1.5;
+        }
+
+        .output-display {
+            width: 100%;
+            height: 160px;
+            font-size: 17px;
+            color: #1a202c;
+            line-height: 1.5;
+            overflow-y: auto;
+            word-break: break-word;
+            white-space: pre-wrap;
+        }
+
+        .output-placeholder {
+            color: #a0aec0;
+            font-style: italic;
+        }
+
+        .swap-circle {
+            width: 44px;
+            height: 44px;
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #4a5568;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .swap-circle:hover {
+            transform: rotate(180deg);
+            background-color: #d32f2f;
+            color: #ffffff;
+            border-color: #d32f2f;
+        }
+
+        .action-area {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .submit-btn {
+            background-color: #d32f2f;
+            color: #ffffff;
+            border: none;
+            padding: 14px 40px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(211, 47, 47, 0.3);
+            transition: all 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #b71c1c;
+        }
+
+        .submit-btn:disabled {
+            background-color: #cca3a3;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* Луғат Ойнаси */
+        .lugat-title {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 25px;
+        }
+
+        .words-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .word-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 18px 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .word-card:hover {
+            transform: translateY(-3px);
+            border-color: #d32f2f;
+            box-shadow: 0 8px 20px rgba(211, 47, 47, 0.08);
+            background-color: #fffafb;
+        }
+
+        .word-main {
+            font-size: 18px;
+            font-weight: 700;
+            color: #d32f2f;
+            margin-bottom: 4px;
+        }
+
+        .word-sub {
+            font-size: 14px;
+            color: #718096;
+            font-weight: 500;
+        }
+
+        .word-listen {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #a0aec0;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .word-card:hover .word-listen {
+            color: #b71c1c;
+        }
+
+        @media (max-width: 768px) {
+            .workspace {
+                flex-direction: column;
+            }
+            .swap-circle {
+                transform: rotate(90deg);
+            }
+            .swap-circle:hover {
+                transform: rotate(270deg);
+            }
+            .words-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">🔴 ChatZ AI <span>(UZ-RU)</span></a>
+            <div class="nav-tabs">
+                <button id="tab-tarjima" class="active" onclick="toggleSection('tarjima')">Tarjima</button>
+                <button id="tab-lugat" onclick="toggleSection('lugat')">Lug'at (200)</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <div id="section-tarjima" class="section active">
+            <div class="translator-card">
+                <h2 class="card-title" id="display-title">O'zbek - Rus Tarjimon</h2>
+                <div class="card-subtitle">Исталган катта матн ёки гапларни чексиз таржима қилинг</div>
+                
+                <div class="workspace">
+                    <div class="lang-wrapper">
+                        <div class="lang-header-text">
+                            <span id="label-source">O'zbek tili</span>
+                            <button class="audio-btn" title="Eshitish" onclick="speakText('source')">🔊 Tinglash</button>
+                        </div>
+                        <textarea id="input-text" placeholder="Shu yerga yozing..."></textarea>
+                    </div>
+                    
+                    <button class="swap-circle" title="Tillarni almashtirish" onclick="reverseLanguages()">⇄</button>
+                    
+                    <div class="lang-wrapper" style="background-color: #fdfdfd;">
+                        <div class="lang-header-text">
+                            <span id="label-target">Русский язык</span>
+                            <button class="audio-btn" title="Eshitish" onclick="speakText('target')">🔊 Tinglash</button>
+                        </div>
+                        <div id="output-box" class="output-display">
+                            <span class="output-placeholder">Tarjima natijasi bu yerda chiqadi...</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="action-area">
+                    <button class="submit-btn" id="trans-button" onclick="executeTranslation()">Tarjima qilish</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="section-lugat" class="section">
+            <h2 class="lugat-title" id="lugat-header">Ruscha - O'zbekcha Луғат (200 та сўз)</h2>
+            <div class="words-grid" id="dictionary-container"></div>
+        </div>
+
+    </div>
+
+    <script>
+        let isUzToRu = true;
+
+        const staticVocabulary = [
+            { ru: "привет", uz: "salom" }, { ru: "друг", uz: "do'st" }, { ru: "машина", uz: "mashina" }, { ru: "город", uz: "shahar" },
+            { ru: "мы", uz: "biz" }, { ru: "читать", uz: "o'qimoq" }, { ru: "улица", uz: "ko'cha" }, { ru: "стол", uz: "stol" },
+            { ru: "сестра", uz: "opa" }, { ru: "плохо", uz: "yomon" }, { ru: "студент", uz: "talaba" }, { ru: "он", uz: "u" },
+            { ru: "идти", uz: "bormoq" }, { ru: "работа", uz: "ish" }, { ru: "писать", uz: "yozmoq" }, { ru: "они", uz: "ular" },
+            { ru: "здравствуйте", uz: "assalomu alaykum" }, { ru: "извините", uz: "kechirasiz" }, { ru: "учитель", uz: "o'qituvchi" }, { ru: "вода", uz: "suv" },
+            { ru: "спасибо", uz: "rahmat" }, { ru: "хорошо", uz: "yaxshi" }, { ru: "хлеб", uz: "non" }, { ru: "книга", uz: "kitob" },
+            { ru: "дом", uz: "uy" }, { ru: "брат", uz: "aka" }, { ru: "время", uz: "vaqt" }, { ru: "день", uz: "kun" },
+            { ru: "ночь", uz: "tun" }, { ru: "утро", uz: "ertalab" }, { ru: "вечер", uz: "kechqurun" }, { ru: "язык", uz: "til" },
+            { ru: "деньги", uz: "pul" }, { ru: "жизнь", uz: "hayot" }, { ru: "небо", uz: "osmon" }, { ru: "земля", uz: "yer" },
+            { ru: "солнце", uz: "quyosh" }, { ru: "луна", uz: "oy" }, { ru: "мир", uz: "dunyo" }, { ru: "человек", uz: "inson" },
+            { ru: "семья", uz: "oila" }, { ru: "отец", uz: "ota" }, { ru: "мать", uz: "ona" }, { ru: "сын", uz: "o'g'il" },
+            { ru: "дочь", uz: "qiz" }, { ru: "дедушка", uz: "bobo" }, { ru: "бабушка", uz: "buvi" }, { ru: "окно", uz: "deraza" },
+            { ru: "дверь", uz: "eshik" }, { ru: "комната", uz: "xona" }, { ru: "ручка", uz: "ruchka" }, { ru: "тетрадь", uz: "daftar" },
+            { ru: "правда", uz: "haqiqat" }, { ru: "ложь", uz: "yolg'on" }, { ru: "вопрос", uz: "savol" }, { ru: "ответ", uz: "javob" },
+            { ru: "школа", uz: "maktab" }, { ru: "университет", uz: "universitet" }, { ru: "магазин", uz: "do'kon" }, { ru: "аптека", uz: "dorixona" },
+            { ru: "еда", uz: "taom" }, { ru: "чай", uz: "choy" }, { ru: "молоко", uz: "sut" }, { ru: "яблоко", uz: "olma" },
+            { ru: "мясо", uz: "go'sht" }, { ru: "рыба", uz: "baliq" }, { ru: "одежда", uz: "kiyim" }, { ru: "обувь", uz: "poyabzal" },
+            { ru: "час", uz: "soat" }, { ru: "минута", uz: "daqiqa" }, { ru: "год", uz: "yil" }, { ru: "месяц", uz: "oy (vaqt)" },
+            { ru: "дорога", uz: "yo'l" }, { ru: "дерево", uz: "daraxt" }, { ru: "цветок", uz: "gul" }, { ru: "море", uz: "dengiz" },
+            { ru: "река", uz: "daryo" }, { ru: "гора", uz: "tog'" }, { ru: "собака", uz: "it" }, { ru: "кошка", uz: "mushuk" },
+            { ru: "птица", uz: "qush" }, { ru: "быстро", uz: "tez" }, { ru: "медленно", uz: "asta" }, { ru: "дорого", uz: "qimmat" },
+            { ru: "дешево", uz: "arzon" }, { ru: "новый", uz: "yangi" }, { ru: "старый", uz: "eski" }, { ru: "красивый", uz: "go'zal" },
+            { ru: "большой", uz: "katta" }, { ru: "маленький", uz: "kichik" }, { ru: "холодный", uz: "sovuq" }, { ru: "горячий", uz: "issiq" },
+            { ru: "чистый", uz: "toza" }, { ru: "грязный", uz: "kir" }, { ru: "умный", uz: "aqlli" }, { ru: "глупый", uz: "ahmoq" },
+            { ru: "счастливый", uz: "baxtli" }, { ru: "здоровый", uz: "sog'lom" }, { ru: "больной", uz: "bemor" }, { ru: "сильный", uz: "kuchli" },
+            { ru: "слабый", uz: "kuchsiz" }, { ru: "молодой", uz: "yosh" }, { ru: "хотеть", uz: "xohlamoq" }, { ru: "знать", uz: "bilmoq" },
+            { ru: "думать", uz: "o'ylamoq" }, { ru: "говорить", uz: "gapirmoq" }, { ru: "делать", uz: "bajarmoq" }, { ru: "смотреть", uz: "qaramoq" },
+            { ru: "слушать", uz: "tinglamoq" }, { ru: "любить", uz: "sevmoq" }, { ru: "купить", uz: "sotib olmoq" }, { ru: "продать", uz: "sotmoq" },
+            { ru: "помогать", uz: "yordam bermoq" }, { ru: "понимать", uz: "tushunmoq" }, { ru: "помнить", uz: "eslamoq" }, { ru: "забыть", uz: "unutmoq" },
+            { ru: "ждать", uz: "kutmoq" }, { ru: "играть", uz: "o'ynamoq" }, { ru: "жить", uz: "yashamoq" }, { ru: "работать", uz: "ishlamoq" },
+            { ru: "я", uz: "men" }, { ru: "ты", uz: "sen" }, { ru: "вы", uz: "siz" }, { ru: "кто", uz: "kim" },
+            { ru: "что", uz: "nima" }, { ru: "где", uz: "qayerda" }, { ru: "когда", uz: "qachon" }, { ru: "почему", uz: "nega" },
+            { ru: "как", uz: "qanday" }, { ru: "сколько", uz: "qancha" }, { ru: "всегда", uz: "har doim" }, { ru: "никогда", uz: "hech qachon" },
+            { ru: "сегодня", uz: "bugun" }, { ru: "вчера", uz: "kecha" }, { ru: "завтра", uz: "ertaga" }, { ru: "здесь", uz: "bu yerda" },
+            { ru: "там", uz: "u yerda" }, { ru: "много", uz: "ko'p" }, { ru: "мало", uz: "kam" }, { ru: "вместе", uz: "birgalikda" },
+            { ru: "сейчас", uz: "hozir" }, { ru: "потом", uz: "keyin" }, { ru: "очень", uz: "juda" }, { ru: "конечно", uz: "albatta" },
+            { ru: "возможно", uz: "ehtimol" }, { ru: "город", uz: "shahar" }, { ru: "деревня", uz: "qishloq" }, { ru: "страна", uz: "mamlakat" },
+            { ru: "гость", uz: "mehmon" }, { ru: "праздник", uz: "bayram" }, { ru: "песня", uz: "qo'shiq" }, { ru: "кино", uz: "kino" },
+            { ru: "телефон", uz: "telefon" }, { ru: "компьютер", uz: "kompyuter" }, { ru: "письмо", uz: "xat" }, { ru: "картина", uz: "rasm" },
+            { ru: "стол", uz: "stol" }, { ru: "стул", uz: "stul" }, { ru: "кровать", uz: "krovat" }, { ru: "шкаф", uz: "javon" },
+            { ru: "карандаш", uz: "qalam" }, { ru: "газета", uz: "gazeta" }, { ru: "сумка", uz: "sumka" }, { ru: "чашка", uz: "piyola" },
+            { ru: "ложка", uz: "qoshiq" }, { ru: "нож", uz: "pichoq" }, { ru: "тарелка", uz: "tarelka" }, { ru: "соль", uz: "tuz" },
+            { ru: "сахар", uz: "shakar" }, { ru: "фрукты", uz: "mevalar" }, { ru: "овощи", uz: "sabzavotlar" }, { ru: "картошка", uz: "kartoshka" },
+            { ru: "лук", uz: "piyoz" }, { ru: "хлеб", uz: "non" }, { ru: "масло", uz: "yog'" }, { ru: "сыр", uz: "pishloq" },
+            { ru: "яйцо", uz: "tuxum" }, { ru: "сок", uz: "sharbat" }, { ru: "кофе", uz: "kofe" }, { ru: "погода", uz: "havo" },
+            { ru: "дождь", uz: "yomg'ir" }, { ru: "снег", uz: "qor" }, { ru: "ветер", uz: "shamol" }, { ru: "зима", uz: "qish" },
+            { ru: "весна", uz: "bahor" }, { ru: "лето", uz: "yoz" }, { ru: "осень", uz: "kuz" }, { ru: "цвет", uz: "rang" },
+            { ru: "белый", uz: "oq" }, { ru: "черный", uz: "qora" }, { ru: "красный", uz: "qizil" }, { ru: "синий", uz: "ko'k" },
+            { ru: "зеленый", uz: "yashil" }, { ru: "желтый", uz: "sariq" }, { ru: "билет", uz: "bilet" }, { ru: "самолет", uz: "samolyot" },
+            { ru: "поезд", uz: "poyezd" }, { ru: "автобус", uz: "avtobus" }, { ru: "ключ", uz: "kalit" }, { ru: "час", uz: "soat (vaqt)" }
+        ];
+
+        function toggleSection(sectionName) {
+            document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-tabs button').forEach(el => el.classList.remove('active'));
+            document.getElementById('section-' + sectionName).classList.add('active');
+            document.getElementById('tab-' + sectionName).classList.add('active');
+        }
+
+        function reverseLanguages() {
+            isUzToRu = !isUzToRu;
+            const labelSource = document.getElementById('label-source');
+            const labelTarget = document.getElementById('label-target');
+            const displayTitle = document.getElementById('display-title');
+            const inputText = document.getElementById('input-text');
+            const outputBox = document.getElementById('output-box');
+
+            if (isUzToRu) {
+                labelSource.innerText = "O'zbek tili";
+                labelTarget.innerText = "Русский язык";
+                displayTitle.innerText = "O'zbek - Rus Tarjimon";
+                inputText.placeholder = "Shu yerga yozing...";
+            } else {
+                labelSource.innerText = "Русский язык";
+                labelTarget.innerText = "O'zbek tili";
+                displayTitle.innerText = "Rus - O'zbek Tarjimon";
+                inputText.placeholder = "Введите текст...";
+            }
+            inputText.value = "";
+            outputBox.innerHTML = '<span class="output-placeholder">Tarjima natijasi bu yerda chiqadi...</span>';
+            renderDictionary();
+        }
+
+        async function executeTranslation() {
+            const inputText = document.getElementById('input-text').value.trim();
+            const outputBox = document.getElementById('output-box');
+            const transButton = document.getElementById('trans-button');
+
+            if (!inputText) {
+                outputBox.innerHTML = '<span class="output-placeholder">Tarjima natijasi bu yerda chiqadi...</span>';
+                return;
+            }
+
+            outputBox.innerText = "Tarjima qilinmoqda...";
+            transButton.disabled = true;
+
+            const fromLang = isUzToRu ? 'uz' : 'ru';
+            const toLang = isUzToRu ? 'ru' : 'uz';
+            const apiUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(inputText)}&langpair=${fromLang}|${toLang}`;
+
+            try {
+                const response = await fetch(apiUrl);
+                const data = await response.json();
+                if (data && data.responseData) {
+                    outputBox.innerText = data.responseData.translatedText;
+                } else {
+                    outputBox.innerText = "Tarjimada xatolik yuz berdi.";
+                }
+            } catch (error) {
+                outputBox.innerText = "Internet aloqasini tekshiring.";
+            } finally {
+                transButton.disabled = false;
+            }
+        }
+
+        function renderDictionary() {
+            const container = document.getElementById('dictionary-container');
+            container.innerHTML = "";
+            
+            const lugatHeader = document.getElementById('lugat-header');
+            lugatHeader.innerText = isUzToRu ? "Ruscha - O'zbekcha Луғат (200 та сўз)" : "O'zbekcha - Ruscha Луғат (200 та сўз)";
+
+            staticVocabulary.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'word-card';
+                
+                const mainWord = isUzToRu ? item.ru : item.uz;
+                const subWord = isUzToRu ? item.uz : item.ru;
+                const langCode = isUzToRu ? 'ru' : 'uz';
+                
+                card.onclick = () => playGoogleTTS(mainWord, langCode);
+                
+                card.innerHTML = `
+                    <div class="word-main">${mainWord}</div>
+                    <div class="word-sub">${subWord}</div>
+                    <div class="word-listen">🔊 Эшитиш</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function playGoogleTTS(text, lang) {
+            if (!text) return;
+            const audioUrl = `https://translate.google.com/translate_tts?ie=UTF-8&tl=${lang}&client=tw-ob&q=${encodeURIComponent(text)}`;
+            const audio = new Audio(audioUrl);
+            audio.play().catch(e => console.log("Аудио ижро этилмади:", e));
+        }
+
+        function speakText(type) {
+            const inputText = document.getElementById('input-text').value;
+            const outputText = document.getElementById('output-box').innerText;
+            
+            if (type === 'source' && inputText.trim()) {
+                playGoogleTTS(inputText, isUzToRu ? 'uz' : 'ru');
+            } else if (type === 'target' && outputText && !outputText.includes("...")) {
+                playGoogleTTS(outputText, isUzToRu ? 'ru' : 'uz');
+            }
+        }
+
+        window.onload = () => { renderDictionary(); };
+    </script>
+</body>
+</html>
